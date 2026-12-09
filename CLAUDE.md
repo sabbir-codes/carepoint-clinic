@@ -1,0 +1,24 @@
+@AGENTS.md
+
+# CarePoint Medical Center
+
+Frontend demo for a **fictional** multi-specialty clinic.
+
+## Stack
+Next.js 16 (App Router, `src/`), TypeScript (strict), Tailwind CSS v4, shadcn/ui (`base-nova`, Base UI primitives), Motion (`motion/react`, formerly Framer Motion), Lucide React.
+
+## Rules
+- Verify existing setup before adding anything; never reinstall or duplicate dependencies.
+- shadcn/ui is the primary component library: `npx shadcn@latest add <component>` → `src/components/ui`. Don't hand-edit generated primitives unless necessary.
+- Server Components by default. Add `"use client"` only for state, effects, event handlers, browser APIs or Motion — keep client islands small.
+- Reusable, modular components; feature components in `src/components/<area>`.
+- Typed static demo data in `src/data/` with types in `src/types/`. All names/contacts must be clearly fictional.
+- No backend, database, API routes, authentication, or real patient data.
+- Keep it lightweight and production-ready; preserve working configs (`next.config.ts`, `components.json`, `globals.css` theme tokens).
+- Use `cn` from `@/lib/utils` for class merging; import alias `@/*` → `src/*`.
+
+## Commands
+- `npm run dev` — dev server
+- `npm run build` — production build (also type-checks)
+- `npm run lint` — ESLint
+- `npx tsc --noEmit` — type check only
