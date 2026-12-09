@@ -10,7 +10,7 @@ type DoctorPortraitProps = {
   sizes?: string;
 };
 
-/** Square illustrated portrait. Images are local SVGs, served unoptimized. */
+/** Square doctor portrait (local stock photo, optimized by next/image). */
 export function DoctorPortrait({
   image,
   className,
