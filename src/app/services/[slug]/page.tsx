@@ -60,9 +60,8 @@ export default async function DepartmentPage({
         eyebrow="Department"
         title={department.name}
         description={department.description}
-      >
-        <DepartmentIcon name={department.icon} size="lg" className="bg-white" />
-      </PageHeader>
+        icon={<DepartmentIcon name={department.icon} size="lg" className="bg-white" />}
+      />
 
       <PageContainer
         as="section"

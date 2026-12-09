@@ -254,7 +254,8 @@ export function AppointmentForm({
                     onBlur={field.onBlur}
                     {...controlA11y("apt-department", fieldState.invalid)}
                     aria-required="true"
-                    className="h-10 w-full"
+                    size="lg"
+                    className="w-full"
                   >
                     <SelectValue placeholder="Choose a department" />
                   </SelectTrigger>
@@ -297,7 +298,8 @@ export function AppointmentForm({
                     onBlur={field.onBlur}
                     {...controlA11y("apt-doctor", fieldState.invalid, "apt-doctor-hint")}
                     aria-required="true"
-                    className="h-10 w-full"
+                    size="lg"
+                    className="w-full"
                   >
                     <SelectValue placeholder="Choose a doctor" />
                   </SelectTrigger>
@@ -383,7 +385,8 @@ export function AppointmentForm({
                     onBlur={field.onBlur}
                     {...controlA11y("apt-time", fieldState.invalid)}
                     aria-required="true"
-                    className="h-10 w-full"
+                    size="lg"
+                    className="w-full"
                   >
                     <SelectValue placeholder="Choose a time" />
                   </SelectTrigger>

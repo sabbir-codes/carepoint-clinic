@@ -42,6 +42,7 @@ export default function DoctorsPage() {
       </PageContainer>
 
       <AppointmentCta
+        className="pt-0"
         title="Not sure who to see?"
         description="Our care coordinators can match you with the right specialist and find the earliest available appointment."
       />

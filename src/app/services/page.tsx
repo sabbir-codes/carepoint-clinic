@@ -46,7 +46,7 @@ export default function ServicesPage() {
         </ul>
       </PageContainer>
 
-      <AppointmentCta />
+      <AppointmentCta className="pt-0" />
     </>
   );
 }

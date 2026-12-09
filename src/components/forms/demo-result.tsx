@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { InfoIcon } from "lucide-react";
+import { m } from "motion/react";
 
 import { Button } from "@/components/ui/button";
 
@@ -31,7 +32,12 @@ export function DemoResult({
   }, []);
 
   return (
-    <div className="space-y-6 rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+    <m.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="space-y-6 rounded-2xl border bg-card p-6 shadow-sm sm:p-8"
+    >
       <div className="flex items-start gap-4">
         <span
           aria-hidden="true"
@@ -54,6 +60,6 @@ export function DemoResult({
       <Button variant="outline" size="lg" className="h-10" onClick={onReset}>
         {resetLabel}
       </Button>
-    </div>
+    </m.div>
   );
 }

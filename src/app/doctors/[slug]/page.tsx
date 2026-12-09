@@ -13,6 +13,7 @@ import { DoctorPortrait } from "@/components/doctors/doctor-portrait";
 import { DoctorQualifications } from "@/components/doctors/doctor-qualifications";
 import { DoctorSchedule } from "@/components/doctors/doctor-schedule";
 import { PageContainer } from "@/components/layout/page-container";
+import { Reveal } from "@/components/motion/reveal";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { DemoNotice } from "@/components/shared/demo-notice";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -67,7 +68,7 @@ export default async function DoctorPage({
             current={doctor.name}
           />
 
-          <div className="grid items-center gap-8 md:grid-cols-[16rem_1fr] lg:grid-cols-[18rem_1fr] lg:gap-12">
+          <Reveal className="grid items-center gap-8 md:grid-cols-[16rem_1fr] lg:grid-cols-[18rem_1fr] lg:gap-12">
             <DoctorPortrait
               image={doctor.image}
               preload
@@ -125,7 +126,7 @@ export default async function DoctorPage({
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
         </PageContainer>
       </section>
 

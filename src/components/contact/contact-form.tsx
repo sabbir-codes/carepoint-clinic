@@ -163,7 +163,8 @@ export function ContactForm() {
                   onBlur={field.onBlur}
                   {...controlA11y("contact-topic", fieldState.invalid)}
                   aria-required="true"
-                  className="h-10 w-full"
+                  size="lg"
+                  className="w-full"
                 >
                   <SelectValue placeholder="Choose a topic" />
                 </SelectTrigger>

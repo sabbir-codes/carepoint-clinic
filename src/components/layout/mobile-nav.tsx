@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarCheckIcon, MenuIcon, PhoneIcon } from "lucide-react";
@@ -31,6 +31,17 @@ export function MobileNav({ items, cta, phone, className }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const close = () => setOpen(false);
+
+  // The trigger is hidden at lg+, so close the sheet if the viewport grows.
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, [open]);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>

@@ -140,7 +140,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply scroll-smooth font-sans;
+    @apply scroll-smooth scroll-pt-24 font-sans;
   }
   body {
     @apply bg-background text-foreground text-base leading-relaxed;

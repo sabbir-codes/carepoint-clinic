@@ -11,6 +11,7 @@ type AppointmentCtaProps = {
   description?: string;
   /** Booking link; defaults to the general appointment page. */
   href?: string;
+  className?: string;
 };
 
 /** Full-width navy band prompting users to book or call. */
@@ -18,11 +19,15 @@ export function AppointmentCta({
   title = "Ready to book your visit?",
   description = "Choose a time that suits you, or call our care team and we'll help you find the right specialist.",
   href = siteConfig.cta.href,
+  className,
 }: AppointmentCtaProps) {
   const { phone } = siteConfig.contact;
 
   return (
-    <section aria-labelledby="appointment-cta-title" className="section-y">
+    <section
+      aria-labelledby="appointment-cta-title"
+      className={cn("section-y", className)}
+    >
       <PageContainer>
         <div className="flex flex-col gap-8 rounded-3xl bg-brand-navy px-6 py-10 text-white shadow-lg sm:px-10 md:flex-row md:items-center md:justify-between lg:px-14 lg:py-12">
           <div className="max-w-xl space-y-3">

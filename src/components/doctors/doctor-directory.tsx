@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import { SearchIcon, SearchXIcon } from "lucide-react";
+import { AnimatePresence, m } from "motion/react";
 
 import { DoctorCard } from "@/components/doctors/doctor-card";
 import { Button } from "@/components/ui/button";
@@ -90,7 +91,8 @@ export function DoctorDirectory({ doctors, specialties }: DoctorDirectoryProps) 
           >
             <SelectTrigger
               aria-labelledby={specialtyLabelId}
-              className="h-10 w-full"
+              size="lg"
+              className="w-full"
             >
               <SelectValue />
             </SelectTrigger>
@@ -105,7 +107,7 @@ export function DoctorDirectory({ doctors, specialties }: DoctorDirectoryProps) 
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex min-h-8 items-center justify-between gap-4">
         <p aria-live="polite" className="text-sm text-muted-foreground">
           Showing{" "}
           <span className="font-semibold text-foreground">{results.length}</span>{" "}
@@ -120,18 +122,32 @@ export function DoctorDirectory({ doctors, specialties }: DoctorDirectoryProps) 
 
       {results.length > 0 ? (
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((doctor) => (
-            <li key={doctor.slug}>
-              <DoctorCard
-                doctor={doctor}
-                specialty={specialtyNames.get(doctor.departmentSlug) ?? ""}
-                headingLevel="h2"
-              />
-            </li>
-          ))}
+          <AnimatePresence initial={false} mode="popLayout">
+            {results.map((doctor) => (
+              <m.li
+                key={doctor.slug}
+                layout
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+                <DoctorCard
+                  doctor={doctor}
+                  specialty={specialtyNames.get(doctor.departmentSlug) ?? ""}
+                  headingLevel="h2"
+                />
+              </m.li>
+            ))}
+          </AnimatePresence>
         </ul>
       ) : (
-        <div className="surface-soft flex flex-col items-center gap-3 px-6 py-14 text-center">
+        <m.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="surface-soft flex flex-col items-center gap-3 px-6 py-14 text-center"
+        >
           <SearchXIcon className="size-8 text-brand-teal" aria-hidden="true" />
           <h2 className="text-lg">No doctors match your search</h2>
           <p className="max-w-sm text-sm text-muted-foreground">
@@ -140,7 +156,7 @@ export function DoctorDirectory({ doctors, specialties }: DoctorDirectoryProps) 
           <Button variant="outline" onClick={resetFilters} className="mt-2">
             Clear filters
           </Button>
-        </div>
+        </m.div>
       )}
     </div>
   );

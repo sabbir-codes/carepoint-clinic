@@ -31,7 +31,7 @@ export function DoctorCard({
         <Heading className="text-lg leading-snug">
           <Link
             href={`/doctors/${doctor.slug}`}
-            className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
+            className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-3 focus-visible:after:ring-ring focus-visible:after:ring-inset"
           >
             {doctor.name}
           </Link>

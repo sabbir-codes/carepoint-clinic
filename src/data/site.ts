@@ -16,14 +16,12 @@ export const siteConfig: SiteConfig = {
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
     { label: "Doctors", href: "/doctors" },
-    { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
   quickLinks: [
     { label: "Our Services", href: "/services" },
     { label: "Find a Doctor", href: "/doctors" },
     { label: "Book Appointment", href: "/appointment" },
-    { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
   contact: {
