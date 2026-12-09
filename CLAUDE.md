@@ -14,6 +14,7 @@ Next.js 16 (App Router, `src/`), TypeScript (strict), Tailwind CSS v4, shadcn/ui
 - Reusable, modular components; feature components in `src/components/<area>`.
 - Typed static demo data in `src/data/` with types in `src/types/`. All names/contacts must be clearly fictional.
 - No backend, database, API routes, authentication, or real patient data.
+- Forms: React Hook Form + Zod (`src/lib/validations/`) with shadcn `Field` + `Controller` (the base-nova registry has no `Form` component). Forms are demo-only: never send or store input, and never imply a real booking.
 - Keep it lightweight and production-ready; preserve working configs (`next.config.ts`, `components.json`, `globals.css` theme tokens).
 - Use `cn` from `@/lib/utils` for class merging; import alias `@/*` → `src/*`.
 

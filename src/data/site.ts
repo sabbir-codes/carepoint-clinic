@@ -33,6 +33,12 @@ export const siteConfig: SiteConfig = {
       display: "care@carepoint.example",
       href: "mailto:care@carepoint.example",
     },
+    whatsapp: {
+      display: "(555) 010-2400",
+      href: "https://wa.me/15550102400?text=Hello%20CarePoint%2C%20I%20have%20a%20question.",
+    },
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=1200%20Harbor%20View%20Avenue%2C%20Riverton%2C%20CA",
     addressLines: ["1200 Harbor View Avenue, Suite 300", "Riverton, CA 90000"],
     hours: [
       { days: "Mon – Fri", hours: "8:00 AM – 8:00 PM" },

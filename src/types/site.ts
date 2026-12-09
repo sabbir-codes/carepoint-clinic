@@ -28,6 +28,9 @@ export type SiteConfig = {
     phone: ContactLink;
     emergency: ContactLink;
     email: ContactLink;
+    whatsapp: ContactLink;
+    /** Map search link for the (fictional) address */
+    mapUrl: string;
     addressLines: string[];
     hours: OpeningHours[];
   };
