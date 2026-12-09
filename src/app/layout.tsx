@@ -12,7 +12,10 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "CarePoint Medical Center",
+  title: {
+    default: "CarePoint Medical Center",
+    template: "%s | CarePoint Medical Center",
+  },
   description: "Fictional multi-specialty clinic demo. No real patient data.",
 };
 
