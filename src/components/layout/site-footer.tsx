@@ -89,15 +89,15 @@ export function SiteFooter() {
           <h2 className={headingClass}>Opening Hours</h2>
           <dl className="space-y-2.5 text-sm">
             {contact.hours.map((slot) => (
-              <div key={slot.days} className="flex gap-3">
-                <ClockIcon
-                  className="mt-0.5 size-4 shrink-0 text-brand-teal"
-                  aria-hidden="true"
-                />
-                <div>
-                  <dt className="font-medium text-foreground">{slot.days}</dt>
-                  <dd className="text-muted-foreground">{slot.hours}</dd>
-                </div>
+              <div key={slot.days}>
+                <dt className="flex gap-3 font-medium text-foreground">
+                  <ClockIcon
+                    className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                    aria-hidden="true"
+                  />
+                  {slot.days}
+                </dt>
+                <dd className="pl-7 text-muted-foreground">{slot.hours}</dd>
               </div>
             ))}
           </dl>

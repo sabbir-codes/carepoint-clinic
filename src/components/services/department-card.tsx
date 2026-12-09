@@ -24,14 +24,14 @@ export function DepartmentCard({ department, doctorCount }: DepartmentCardProps)
       <CardHeader className="gap-4">
         <DepartmentIcon name={department.icon} />
         <div className="space-y-1.5">
-          <h3 className="text-lg">
+          <h2 className="text-lg">
             <Link
               href={href}
               className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-3 focus-visible:after:ring-ring focus-visible:after:ring-inset"
             >
               {department.name}
             </Link>
-          </h3>
+          </h2>
           <CardDescription className="text-sm leading-relaxed">
             {department.summary}
           </CardDescription>

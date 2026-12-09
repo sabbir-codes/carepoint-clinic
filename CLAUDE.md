@@ -23,3 +23,8 @@ Next.js 16 (App Router, `src/`), TypeScript (strict), Tailwind CSS v4, shadcn/ui
 - `npm run build` — production build (also type-checks)
 - `npm run lint` — ESLint
 - `npx tsc --noEmit` — type check only
+
+## SEO & deployment
+- Page metadata via `createPageMetadata()` (`src/lib/metadata.ts`); it sets title, description, canonical, Open Graph and Twitter (page `openGraph` replaces the layout's, so always use the helper).
+- Site origin from `getSiteUrl()` (`src/lib/site-url.ts`): `NEXT_PUBLIC_SITE_URL`, else Vercel's production/deployment URL, else localhost.
+- Static brand assets: `src/app/icon.svg`, `apple-icon.png`, `favicon.ico`, `public/og-image.png`.

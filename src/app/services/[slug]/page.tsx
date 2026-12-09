@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/card";
 import { getDepartmentBySlug, getDepartments } from "@/data/departments";
 import { getDoctorsByDepartment } from "@/data/doctors";
+import { createPageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return getDepartments().map((department) => ({ slug: department.slug }));
@@ -33,7 +34,11 @@ export async function generateMetadata({
   const department = getDepartmentBySlug(slug);
   if (!department) return { title: "Service not found" };
 
-  return { title: department.name, description: department.summary };
+  return createPageMetadata({
+    title: `${department.name} Services`,
+    description: `${department.summary} Explore services, conditions treated and specialists at CarePoint.`,
+    path: `/services/${department.slug}`,
+  });
 }
 
 export default async function DepartmentPage({

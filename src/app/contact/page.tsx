@@ -6,12 +6,14 @@ import { PageContainer } from "@/components/layout/page-container";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { PageHeader } from "@/components/shared/page-header";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact Us",
   description:
     "Contact details, opening hours and location for the fictional CarePoint Medical Center demo.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

@@ -11,12 +11,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { getDepartments } from "@/data/departments";
 import { getDoctors } from "@/data/doctors";
 import { siteConfig } from "@/data/site";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Book an Appointment (Demo)",
   description:
     "Demo appointment request form for the fictional CarePoint Medical Center. No appointment is booked and no data is stored.",
-};
+  path: "/appointment",
+});
 
 const departments = getDepartments().map((d) => ({ value: d.slug, label: d.name }));
 const doctors = getDoctors().map((d) => ({

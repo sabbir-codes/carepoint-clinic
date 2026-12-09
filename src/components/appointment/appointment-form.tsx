@@ -338,7 +338,6 @@ export function AppointmentForm({
                   <PopoverTrigger
                     ref={field.ref}
                     {...controlA11y("apt-date", fieldState.invalid, "apt-date-hint")}
-                    aria-required="true"
                     className={cn(
                       buttonVariants({ variant: "outline" }),
                       "h-10 w-full justify-start border-input px-3 font-normal",

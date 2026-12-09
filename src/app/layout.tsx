@@ -4,6 +4,9 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { siteConfig } from "@/data/site";
+import { OG_IMAGE } from "@/lib/metadata";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -12,12 +15,35 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const defaultDescription =
+  "CarePoint Medical Center is a fictional multi-specialty clinic demo: browse departments and doctors, and try a demo appointment booking flow. No real patient data.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "CarePoint Medical Center",
-    template: "%s | CarePoint Medical Center",
+    default: `${siteConfig.name}: ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
   },
-  description: "Fictional multi-specialty clinic demo. No real patient data.",
+  description: defaultDescription,
+  applicationName: siteConfig.name,
+  category: "health",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    locale: "en_US",
+    url: "/",
+    title: siteConfig.name,
+    description: defaultDescription,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: defaultDescription,
+    images: [OG_IMAGE.url],
+  },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {

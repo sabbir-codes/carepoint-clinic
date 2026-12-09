@@ -23,6 +23,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { getDepartmentBySlug } from "@/data/departments";
 import { getDoctorBySlug, getDoctors, getDoctorsByDepartment } from "@/data/doctors";
 import { siteConfig } from "@/data/site";
+import { createPageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -36,10 +37,11 @@ export async function generateMetadata({
   const doctor = getDoctorBySlug(slug);
   if (!doctor) return { title: "Doctor not found" };
 
-  return {
+  return createPageMetadata({
     title: `${doctor.name}, ${doctor.role}`,
-    description: doctor.bio,
-  };
+    description: `${doctor.bio} (Fictional demo profile.)`,
+    path: `/doctors/${doctor.slug}`,
+  });
 }
 
 export default async function DoctorPage({

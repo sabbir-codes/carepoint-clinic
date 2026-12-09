@@ -8,12 +8,14 @@ import { DemoNotice } from "@/components/shared/demo-notice";
 import { PageHeader } from "@/components/shared/page-header";
 import { getDepartments } from "@/data/departments";
 import { getDoctorsByDepartment } from "@/data/doctors";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Services & Departments",
   description:
     "Explore CarePoint's departments, from cardiology and pediatrics to neurology and general medicine.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   const departments = getDepartments();
